@@ -1,0 +1,27 @@
+services:
+  claude-proxy:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: claude-proxy
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml
+    networks:
+      - ai-network
+    command: [ "--config", "/app/config.yaml", "--port", "4000" ]
+
+  claude-cli:
+    build: .
+    container_name: claude-cli
+    environment:
+      # We trick the CLI into using our proxy instead of Anthropic's servers
+      - ANTHROPIC_API_KEY=dummy
+      - ANTHROPIC_BASE_URL=http://claude-proxy:4000
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      - ai-network
+    depends_on:
+      - claude-proxy
+
+networks:
+  ai-network:
+    external: true

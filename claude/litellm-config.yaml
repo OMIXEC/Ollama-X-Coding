@@ -1,0 +1,13 @@
+model_list:
+  # The Claude CLI defaults to specific Claude models. 
+  # We intercept 'claude-3-5-sonnet-20241022' (or whatever it requests) and route it to Ollama.
+  - model_name: claude-3-5-sonnet-20241022
+    litellm_params:
+      model: openai/advanced-agent
+      api_base: "http://ollama-backend:11434/v1"
+      api_key: "dummy"
+  - model_name: claude-3-5-haiku-20241022
+    litellm_params:
+      model: openai/advanced-agent
+      api_base: "http://ollama-backend:11434/v1"
+      api_key: "dummy"
