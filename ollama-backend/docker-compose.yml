@@ -1,0 +1,27 @@
+services:
+  ollama-backend:
+    image: ollama/ollama:latest
+    container_name: ollama-backend
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./entrypoint.sh:/entrypoint.sh
+    entrypoint: ["/bin/bash", "/entrypoint.sh"]
+    ports:
+      - "11434:11434"
+    networks:
+      - ai-network
+
+volumes:
+  ollama_data:
+
+networks:
+  ai-network:
+    external: true
