@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama-advanced": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://ollama-backend:11434/v1"
+      },
+      "models": {
+        "advanced-agent": {
+          "tools": true
+        }
+      }
+    }
+  }
+}

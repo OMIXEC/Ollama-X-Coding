@@ -1,0 +1,16 @@
+services:
+  codex-cli:
+    build: .
+    container_name: codex-cli
+    environment:
+      - OPENAI_API_KEY=dummy
+      - OPENAI_API_BASE=http://ollama-backend:11434/v1
+      - AIDER_MODEL=openai/advanced-agent
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    external: true
