@@ -1,0 +1,15 @@
+services:
+  openclaw-cli:
+    build: .
+    container_name: openclaw-cli
+    environment:
+      - OPENAI_API_KEY=dummy
+      - OPENAI_API_BASE=http://ollama-backend:11434/v1
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    external: true

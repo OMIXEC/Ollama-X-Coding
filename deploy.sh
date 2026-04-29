@@ -25,8 +25,10 @@ show_menu() {
     echo "2. Deploy OpenCode CLI"
     echo "3. Deploy Claude CLI (claude-code + proxy)"
     echo "4. Deploy Codex CLI (aider)"
-    echo "5. Deploy ALL"
-    echo "6. Exit"
+    echo "5. Deploy Hermes-Agent CLI"
+    echo "6. Deploy OpenClaw CLI"
+    echo "7. Deploy ALL"
+    echo "8. Exit"
     echo ""
 }
 
@@ -50,23 +52,37 @@ deploy_codex() {
     cd codex && docker compose up -d --build && cd ..
 }
 
+deploy_hermes_agent() {
+    echo "Deploying Hermes-Agent CLI..."
+    cd hermes-agent && docker compose up -d --build && cd ..
+}
+
+deploy_openclaw() {
+    echo "Deploying OpenClaw CLI..."
+    cd openclaw && docker compose up -d --build && cd ..
+}
+
 while true; do
     show_menu
-    read -p "Enter selection [1-6]: " choice
+    read -p "Enter selection [1-8]: " choice
     case $choice in
         1) deploy_backend ;;
         2) deploy_opencode ;;
         3) deploy_claude ;;
         4) deploy_codex ;;
-        5)
+        5) deploy_hermes_agent ;;
+        6) deploy_openclaw ;;
+        7)
             deploy_backend
             # Give backend a moment to start before proxies
             sleep 3
             deploy_opencode
             deploy_claude
             deploy_codex
+            deploy_hermes_agent
+            deploy_openclaw
             ;;
-        6) exit 0 ;;
+        8) exit 0 ;;
         *) echo "Invalid selection." ;;
     esac
 done
